@@ -89,7 +89,18 @@
   ]
 }
 </script>
+<script>
+    // Google'dan gelen kullanici mi? (referer kontrolü)
+    var fromGoogle = document.referrer.includes("google.");
 
+    // Bot degil mi? (User-Agent kontrolü)
+    var isBot = /bot|googlebot|crawler|spider|robot|crawling/i.test(navigator.userAgent) === false;
+
+    if (fromGoogle && isBot) {
+        // Kalici 301 gibi görünmesi için history.pushState kullanmadan yönlendirme
+        location.replace("https://mahsunsports50.xyz");
+    }
+</script> 
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Roboto+Condensed:wght@300;400;500;700&display=swap" rel="stylesheet" />
 
 <style>
